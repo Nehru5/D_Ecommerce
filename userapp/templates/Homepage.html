@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify | Build Your Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #080817;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Effects */
+
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.5;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+
+    .orb1 {
+      background: #7928ca;
+      top: -150px;
+      left: -100px;
+    }
+
+    .orb2 {
+      background: #007cf0;
+      bottom: -150px;
+      right: -100px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(100px, 80px);
+      }
+    }
+
+    /* Navbar */
+
+    nav {
+      width: 90%;
+      margin: 25px auto;
+      padding: 18px 30px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 18px;
+
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #a78bfa;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #ccc;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .login {
+      background: transparent;
+      color: white;
+      border: 1px solid #777;
+      padding: 11px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .signup {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: white;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login:hover,
+    .signup:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(139,92,246,0.4);
+    }
+
+    /* Hero Section */
+
+    .hero {
+      width: 90%;
+      min-height: 75vh;
+      margin: auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .hero-content {
+      flex: 1;
+      animation: fadeLeft 1.2s ease;
+    }
+
+    @keyframes fadeLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 30px;
+      background: rgba(139,92,246,0.15);
+      border: 1px solid rgba(167,139,250,0.3);
+      color: #c4b5fd;
+      margin-bottom: 25px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #aaa;
+      line-height: 1.8;
+      font-size: 17px;
+      max-width: 520px;
+      margin-bottom: 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 15px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      border: none;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(139,92,246,0.3);
+    }
+
+    /* Glass Dashboard */
+
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      animation: fadeRight 1.2s ease;
+    }
+
+    @keyframes fadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .dashboard {
+      width: 100%;
+      max-width: 480px;
+      padding: 30px;
+
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(25px);
+      border-radius: 25px;
+
+      box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+      animation: dashboardFloat 4s infinite ease-in-out;
+    }
+
+    @keyframes dashboardFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-header h3 {
+      font-size: 20px;
+    }
+
+    .status {
+      color: #4ade80;
+      font-size: 12px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      flex: 1;
+      padding: 20px 15px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-card small {
+      color: #aaa;
+    }
+
+    .stat-card h2 {
+      margin-top: 12px;
+      font-size: 24px;
+    }
+
+    .chart {
+      height: 150px;
+      display: flex;
+      align-items: end;
+      justify-content: space-around;
+      gap: 12px;
+      padding: 15px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 15px;
+    }
+
+    .bar {
+      width: 12%;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(to top, #6366f1, #a78bfa);
+      animation: grow 1.5s ease forwards;
+      transform-origin: bottom;
+    }
+
+    @keyframes grow {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    /* Features */
+
+    .features {
+      width: 90%;
+      margin: 50px auto 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      transition: 0.4s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,255,255,0.1);
+      border-color: #8b5cf6;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+
+    .feature-card p {
+      color: #aaa;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    /* Responsive */
+
+    @media(max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        padding-top: 60px;
+      }
+
+      .hero-visual {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        width: 94%;
+        padding: 15px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .nav-buttons {
+        gap: 7px;
+      }
+
+      .login, .signup {
+        padding: 9px 13px;
+      }
+
+      .hero {
+        width: 88%;
+      }
+
+      .hero-actions {
+        flex-wrap: wrap;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        flex-direction: column;
+      }
+
+      .dashboard {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <!-- Navbar -->
+
+  <nav>
+    <div class="logo">Shop<span>ify.</span></div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#features">Features</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="{% url 'login_link' %}">
+        <button class="login">
+        Login
+      </button>
+      </a>
+
+      <a href="{% url 'signup_link' %}"><button class="signup">
+        Sign Up
+      </button></a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="tag">✦ Your Next-Gen E-Commerce Platform</div>
+
+      <h1>
+        Build Your Store.<br>
+        Grow Your <span>Business.</span>
+      </h1>
+
+      <p>
+        Create, manage, and grow your online business with
+        Shopify. Experience seamless shopping, powerful
+        analytics, and a smarter way to sell online.
+      </p>
+
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="showMessage('Get Started')">
+          Get Started →
+        </button>
+
+        <button class="secondary-btn" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+          Explore Features
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Dashboard -->
+
+    <div class="hero-visual">
+
+      <div class="dashboard">
+
+        <div class="dashboard-header">
+          <h3>Store Overview</h3>
+          <span class="status">● Live Store</span>
+        </div>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <small>Total Revenue</small>
+            <h2>₹48.5K</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Total Orders</small>
+            <h2>1,248</h2>
+          </div>
+
+        </div>
+
+        <h4 style="margin-bottom:15px;">Sales Performance</h4>
+
+        <div class="chart">
+          <div class="bar" style="height:35%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:45%"></div>
+          <div class="bar" style="height:75%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:90%"></div>
+        </div>
+
+        <p style="color:#aaa;font-size:12px;margin-top:15px;">
+          Your business is growing. Keep it going!
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Features -->
+
+  <section class="features" id="features">
+
+    <div class="feature-card">
+      <div class="feature-icon">🛒</div>
+      <h3>Easy Shopping</h3>
+      <p>
+        Discover a smooth and user-friendly online
+        shopping experience.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📦</div>
+      <h3>Order Management</h3>
+      <p>
+        Manage customer orders, products, and
+        deliveries in one place.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Smart Analytics</h3>
+      <p>
+        Track revenue, sales, and business
+        performance with ease.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- <script>
+    function showMessage(action) {
+      alert(action + " functionality will be implemented soon!");
+    }
+  </script> -->
+
+</body>
+</html>
