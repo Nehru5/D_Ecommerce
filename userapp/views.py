@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect
+from django.http import HttpResponse
 from userapp.models import User
 def homepage(request):
   return render(request,"Homepage.html")
@@ -24,4 +25,33 @@ def signup(request):
   return render(request,"Signup.html")
 
 def login(request):
+  if request.method == "POST":
+    username = request.POST.get("username")
+    password = request.POST.get("password")
+    
+    user = User.objects.filter(username=username,password=password).first()
+    if(user):
+      request.session["user_id"] = user.id
+      request.session["username"] = user.username
+      return redirect("dashboard_link")
+    else:
+      return HttpResponse("Invalid credentials...")
   return render(request,"Login.html")
+
+
+def dashboard(request):
+  if "user_id" not in request.session:
+    return redirect("login_link")
+  
+  username = request.session.get("username")
+  user_id = request.session.get("user_id")
+  user = User.objects.get(id = user_id)
+  
+  
+    
+  return render(request,"Dashboard.html",{"username":username,"user":user})
+
+
+def logout(request):
+  request.session.flush()
+  return redirect("login_link")
