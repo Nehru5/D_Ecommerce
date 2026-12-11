@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+     *{
+      padding: 0;margin: 0;
+    }
+    .navbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 75px;
+      background-color: yellow;
+      width: 100%;
+    }
+    .right{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      width: 30%;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="left">
+      <h2>Logo</h2>
+    </div>
+    <div class="right">
+      <h2>Cart</h2>
+      <h2>Orders</h2>
+      <a href="{% url 'logout_link' %}"><button>Logout</button></a>
+    </div>
+  </div>
+
+  <center><h1>{{product.name}}</h1></center>
+  <img src="{{product.image.url}}" height="200px" width="200px" alt="">
+
+  <h2>Price: {{product.price}}</h2>
+  <h2>Supplier: {{product.supplier}}</h2>
+  <h2>Spec: {{product.description}}</h2>
+  <h2>Unit: {{product.unit}}</h2>
+  <button>Buy now</button>
+</body>
+</html>

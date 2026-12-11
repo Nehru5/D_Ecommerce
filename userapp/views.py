@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
-from userapp.models import User
+from userapp.models import User,Category,Product
 def homepage(request):
   return render(request,"Homepage.html")
 
@@ -47,9 +47,23 @@ def dashboard(request):
   user_id = request.session.get("user_id")
   user = User.objects.get(id = user_id)
   
+  products = Product.objects.all()
+  
+  
   
     
-  return render(request,"Dashboard.html",{"username":username,"user":user})
+  return render(request,"Dashboard.html",{"username":username,"user":user,"products":products})
+
+
+
+def productDetails(request,id):
+  if "user_id" not in request.session:
+    return redirect("login_link")
+  
+  product = Product.objects.get(id = id)
+  return render(request,"ProductDetails.html",{"product":product})
+  
+  
 
 
 def logout(request):
